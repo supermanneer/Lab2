@@ -10,7 +10,7 @@
 	margin: 0;
 
 }
-#flex-section1 ul li{
+#flex-section1 ul li{   
 list-style: none;
 text-align: center;
 }
@@ -50,11 +50,30 @@ order: 2;
 /* Flexbox Part 3 */
 
 #flex-section3 .box {
+/* background-color:yellow; */
+margin:auto;
+display: flex;
+justify-content: center;
+align-items: center;
+
+
+}
+#flex-section3 .card{
 
 }
 
-#flex-section3 .tags ul {
 
+#flex-section3 .tags ul {
+display: flex;
+ flex-wrap:wrap;
+justify-content: start;
+text-align: left;
+padding:0;
+/* background-color: blue; */
+}
+
+#flex-section3 .tags ul li{
+	list-style: none;
 }
 
 /* end Flexbox Part 3 */
@@ -63,8 +82,12 @@ order: 2;
 /* Grid Part 1 */
 
 #grid-section1 .grid {
-
+display: grid;
+grid-template-columns:  repeat(4, 1fr);
+gap: 20px;
+grid-auto-rows:100px;
 }
+
 
 /* end Grid Part 1 */
 
@@ -72,11 +95,18 @@ order: 2;
 /* Grid Part 2 */
 
 #grid-section2 .gridboxblue {
-
+  grid-column-start: 2;
+  grid-column-end: 4;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  z-index:1;
 }
 
 #grid-section2 .gridboxred {
-
+  grid-column-start: 1;
+  grid-column-end: 3;
+  grid-row-start: 2;
+  grid-row-end: 2;
 }
 
 /* end Grid Part 2 */
@@ -85,23 +115,41 @@ order: 2;
 /* Grid Part 3 */
 
 #grid-section3 .grid {
+display: inline-grid;
+width: 100%;
+gap:10px;
+ grid-template-columns: 30% 30% 30% 30% 30%;
+ grid-template-rows: 100px auto 100px;
+  grid-template-columns: auto 30%;
 
 }
 
 #grid-section3 .box1 {
-
+ grid-column-start:1;
+  grid-column-end: 5;
+height:100px;
 }
 
 #grid-section3 .box2 {
+height:300px;
+
+  grid-column-start:4;
+  grid-column-end: 5;
 
 }
 
 #grid-section3 .box3 {
-
+height:300px;
+grid-column-start: 1;
+grid-column-end:  span 3;
+grid-row-start:2;
+grid-row-end: 3;
 }
 
 #grid-section3 .box4 {
-
+	 grid-column-start:1;
+  grid-column-end:5;
+height:100px;
 }
 
 /* end Grid Part 3 */
@@ -122,8 +170,12 @@ order: 2;
 #transition-section .box a:hover {
 	background-color: #cc0000;
 	color: #fff;
+	transition:0.5s;
 
+}
 
+#transition-section .box a:not(:hover) {
+	transition:2s;
 }
 
 /* end Transition Part */
